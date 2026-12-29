@@ -1,0 +1,38 @@
+name: Extract Web build
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download and extract
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eux
+          gh release download v1.0.0 --pattern '*.zip' --dir /tmp/dl
+          ls -la /tmp/dl
+          mkdir -p /tmp/extract
+          unzip -o /tmp/dl/*.zip -d /tmp/extract
+          find /tmp/extract -maxdepth 3 -type f | head -100
+          SRC=/tmp/extract
+          if [ ! -f "$SRC/index.html" ]; then
+            FOUND=$(find /tmp/extract -name index.html | head -1)
+            test -n "$FOUND"
+            SRC=$(dirname "$FOUND")
+          fi
+          cp -a "$SRC"/. .
+          ls -la
+          test -f index.html
+          test -f index.wasm
+          test -f index.pck
+          test -f index.js
+      - name: Commit extracted files
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Add ZERO HOUR Godot v4 Web build files"
+          git push
