@@ -97,7 +97,7 @@ body {
 
 		<script src="index.js"></script>
 		<script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":18271360,"index.wasm":35376909},"focusCanvas":true,"gdextensionLibs":[]};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":18521168,"index.wasm":35376909},"focusCanvas":true,"gdextensionLibs":[]};
 const GODOT_THREADS_ENABLED = false;
 const engine = new Engine(GODOT_CONFIG);
 
@@ -194,6 +194,16 @@ const engine = new Engine(GODOT_CONFIG);
 	}
 }());
 		</script>
-	</body>
+	
+<div id="rotate-msg" style="display:none;position:fixed;inset:0;z-index:999;background:#07080f;color:#fff;font-family:sans-serif;text-align:center;padding-top:38vh;">
+<div style="font-size:64px;">📱↻</div>
+<h1 style="font-size:30px;margin:16px;">GIRA TU TELÉFONO</h1>
+<p style="font-size:19px;color:#ffd23f;">ZERO HOUR se juega en horizontal</p>
+</div>
+<script>
+function zhOrient(){var v=window.innerHeight>window.innerWidth;document.getElementById('rotate-msg').style.display=v?'block':'none';}
+window.addEventListener('resize',zhOrient);window.addEventListener('orientationchange',zhOrient);zhOrient();
+</script>
+</body>
 </html>
 
