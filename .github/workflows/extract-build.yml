@@ -12,7 +12,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -eux
-          gh release download v1.0.0 --pattern '*.zip' --dir /tmp/dl
+          gh release download v1.0.1 --pattern '*.zip' --dir /tmp/dl
           ls -la /tmp/dl
           mkdir -p /tmp/extract
           unzip -o /tmp/dl/*.zip -d /tmp/extract
